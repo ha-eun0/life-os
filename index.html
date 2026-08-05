@@ -1,8 +1,6 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Life OS 온보딩 + 홈 프로토타입</title>
 <style>
 :root{
@@ -11461,7 +11459,9 @@ body{
 </style>
 </head>
 <body>
-<main id="app" aria-live="polite"></main>
+<main id="app" aria-live="polite"><section class="screen hero"><div class="statusbar" aria-label="상태 표시줄"><span class="status-time">9:41</span><div class="status-icons" aria-hidden="true"><span class="cellular"><i></i><i></i><i></i><i></i></span><span class="wifi"><i></i></span><span class="battery"><i></i></span></div></div><button class="prototype-skip" data-action="skip-all" aria-label="설문을 건너뛰고 메인 화면 둘러보기" title="메인 화면 둘러보기">둘러보기</button><div class="content"><div class="brand">Life OS ✦</div><div class="brand-sub">내 인생을 하나의 회사처럼<br>AI가 함께 운영해요</div><div class="hq" style="
+    margin-top: 45px;
+"><div class="orbit"></div><div class="spark s1">✦</div><div class="spark s2">✦</div><div class="spark s3">✦</div><div class="orb o1">📅</div><div class="orb o2">❤️</div><div class="orb o3">📊</div><div class="orb o4">💰</div><div class="core">🏢</div></div><div class="banner" style="background:linear-gradient(135deg,#f4f1ff,#edf1ff);width:100%;text-align:left;top: 60px;"><div class="banner-copy"><h2>오늘부터, 하은님의 삶을<br>더 똑똑하게 관리해요</h2><p>일정·건강·재무·관계를 하나로 연결합니다.</p></div><div class="banner-art">🤖</div></div><div class="spacer"></div></div><div class="footer-actions"><button class="btn primary" data-action="next">시작하기</button></div></section></main>
 <script>
 (()=>{
 'use strict';
@@ -11841,7 +11841,7 @@ function monthlyReviewSummary(){
     <div class="review-card-head"><strong>6월 주요 성취</strong></div>
     <div class="achievement-list">
       ${[
-        {icon:'🏃‍♀️',title:'운동 목표 초과 달성',sub:'목표 10회 대비 12회 완료 · 달성률 120%',bg:'#eef8f1',accent:'#48b778'},
+        {icon:'🏃&zwj;♀️',title:'운동 목표 초과 달성',sub:'목표 10회 대비 12회 완료 · 달성률 120%',bg:'#eef8f1',accent:'#48b778'},
         {icon:'💳',title:'저축 목표 120% 달성',sub:'계획보다 30만 원 더 저축했어요',bg:'#fff7e8',accent:'#efa22a'},
         {icon:'💼',title:'회사 프로젝트 발표 완료',sub:'핵심 업무를 일정 내 마무리했어요',bg:'#f2efff',accent:'#7058eb'},
         {icon:'✈️',title:'친구들과 여행 다녀오기',sub:'관계와 휴식의 균형을 잘 챙겼어요',bg:'#edf7ff',accent:'#579ae4'}
@@ -12126,7 +12126,7 @@ function aiCenterHome(){
 }
 
 function aiEmotion(){const moods=[['최고예요',1],['좋아요',2],['보통이에요',3],['힘들었어요',4],['지쳐요',5]];return `<div class="ai-toolbar"><div class="ai-title-wrap"><button class="ai-back" data-action="ai-view" data-value="home">‹</button><h1 class="ai-title">감정 분석</h1></div></div><div class="segmented">${[['today','오늘'],['week','주간'],['month','월간']].map(x=>`<button class="${state.emotionRange===x[0]?'active':''}" data-action="emotion-range" data-value="${x[0]}">${x[1]}</button>`).join('')}</div><div class="ai-section-title"><strong>오늘의 기분은 어땠나요?</strong></div><div class="mood-grid">${moods.map((m,i)=>`<button class="mood-btn ${i===2?'selected':''}" data-action="mood-select"><span class="mood-face"><svg class="ai-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 10h.01M15 10h.01${i===0?'M8.5 14c2.4 2.5 4.6 2.5 7 0':i===1?'M9 14c2 1.5 4 1.5 6 0':i===2?'M9 15h6':i===3?'M9 16c2-1.5 4-1.5 6 0':'M8.5 16c2.4-2.5 4.6-2.5 7 0'}"/></svg></span><small>${m[0]}</small></button>`).join('')}</div><div class="emotion-note"><div style="font-size:9px;color:#6d58eb;font-weight:800;margin-bottom:8px">오늘의 감정을 자유롭게 기록해보세요</div><textarea>회사 일이 많아서 피곤하고 짜증이 났어요. 퇴근하고 나니 아무것도 하기 싫었어요. 괜히 예민해져서 스스로도 속상했어요.</textarea><div class="note-count">61/300</div></div><div class="analysis-card"><span class="analysis-robot">${robotMarkup('tiny')}</span><h3 class="analysis-title"><span class="badge">${aiIcon('sparkle')}</span>AI 분석 결과</h3><p style="font-size:9px;line-height:1.6;color:#74798f;margin:0 0 10px">최근 기록을 바탕으로 오늘 감정의 원인을 분석했어요.</p><div class="analysis-tags"><span class="analysis-tag tag-pink">업무 스트레스 증가</span><span class="analysis-tag tag-blue">수면 시간 부족</span><span class="analysis-tag tag-orange">운동량 감소</span><span class="analysis-tag tag-purple">생리 주기 영향</span></div></div><div class="solution-card"><h3 class="solution-title"><span class="badge">${aiIcon('bulb')}</span>AI 추천 솔루션</h3><div class="solution-row"><span class="ico">${aiIcon('walk')}</span><span><b>퇴근 후 30분 산책하기</b><small>빛을 받으면 기분이 안정돼요</small></span><span>›</span></div><div class="solution-row"><span class="ico">${aiIcon('stretch')}</span><span><b>따뜻한 샤워 후 스트레칭</b><small>긴장을 풀고 숙면에 도움을 줘요</small></span><span>›</span></div><div class="solution-row"><span class="ico">${aiIcon('fruit')}</span><span><b>단 음식 대신 과일 섭취하기</b><small>혈당 안정에 도움을 줘요</small></span><span>›</span></div></div>`}
-function aiRecommend(){return `<div class="ai-toolbar"><div class="ai-title-wrap"><button class="ai-back" data-action="ai-view" data-value="home">‹</button><h1 class="ai-title">AI 추천</h1></div></div><p class="ai-subtitle">하은님의 일정과 기록을 바탕으로<br>오늘 실행하기 좋은 행동을 골랐어요.</p><div class="ai-action-list"><button class="ai-action"><span class="ai-action-icon soft-purple">🎯</span><span><b>가장 중요한 업무 1개 먼저 끝내기</b><small>오전 집중력이 가장 높은 시간이에요</small></span><span class="arrow">›</span></button><button class="ai-action"><span class="ai-action-icon soft-green">🏃‍♀️</span><span><b>퇴근 후 러닝 30분</b><small>이번 주 운동 목표가 2회 남았어요</small></span><span class="arrow">›</span></button><button class="ai-action"><span class="ai-action-icon soft-blue">📰</span><span><b>재테크 뉴스 10분 보기</b><small>이번 주 시장 핵심 이슈 3개를 정리했어요</small></span><span class="arrow">›</span></button></div>`}
+function aiRecommend(){return `<div class="ai-toolbar"><div class="ai-title-wrap"><button class="ai-back" data-action="ai-view" data-value="home">‹</button><h1 class="ai-title">AI 추천</h1></div></div><p class="ai-subtitle">하은님의 일정과 기록을 바탕으로<br>오늘 실행하기 좋은 행동을 골랐어요.</p><div class="ai-action-list"><button class="ai-action"><span class="ai-action-icon soft-purple">🎯</span><span><b>가장 중요한 업무 1개 먼저 끝내기</b><small>오전 집중력이 가장 높은 시간이에요</small></span><span class="arrow">›</span></button><button class="ai-action"><span class="ai-action-icon soft-green">🏃&zwj;♀️</span><span><b>퇴근 후 러닝 30분</b><small>이번 주 운동 목표가 2회 남았어요</small></span><span class="arrow">›</span></button><button class="ai-action"><span class="ai-action-icon soft-blue">📰</span><span><b>재테크 뉴스 10분 보기</b><small>이번 주 시장 핵심 이슈 3개를 정리했어요</small></span><span class="arrow">›</span></button></div>`}
 function aiSimulation(){return `<div class="ai-toolbar"><div class="ai-title-wrap"><button class="ai-back" data-action="ai-view" data-value="home">‹</button><h1 class="ai-title">시뮬레이션</h1></div></div><div class="segmented" style="grid-template-columns:repeat(2,1fr)"><button>현재 유지 시</button><button class="active">습관 변경 시</button></div><div class="ai-section-title"><strong>습관을 바꾸면 미래가 달라져요</strong><span>여러 시나리오를 비교해보세요.</span></div><div class="sim-filter">${[['all','전체'],['health','건강'],['finance','재무'],['happiness','행복'],['career','커리어']].map(x=>`<button class="${state.simulationFilter===x[0]?'active':''}" data-action="simulation-filter" data-value="${x[0]}">${x[1]}</button>`).join('')}</div><div class="sim-card green"><div class="sim-head"><span class="ico">${aiIcon('dumbbell')}</span><span><b>운동 주 3회 하기</b><small>6개월 후 예상 변화</small></span></div><div class="sim-body"><div class="sim-metrics"><div class="sim-metric"><span>체중</span><strong>▼ 3.2kg</strong></div><div class="sim-metric"><span>체지방률</span><strong>▼ 3.8%</strong></div><div class="sim-metric"><span>수면의 질</span><strong>▲ 32%</strong></div><div class="sim-metric"><span>스트레스</span><strong>▼ 28%</strong></div></div><div class="sim-result"><span>삶 만족도</span><strong>+18%</strong></div></div><button class="sim-select">이 시나리오 선택</button></div><div class="sim-card orange"><div class="sim-head"><span class="ico">${aiIcon('coffee')}</span><span><b>커피 하루 1잔 줄이기</b><small>10년 후 예상 변화</small></span></div><div class="sim-body"><div class="sim-metrics"><div class="sim-metric"><span>연간 절약 금액</span><strong>+ 1,095,000원</strong></div><div class="sim-metric"><span>수면의 질</span><strong>▲ 15%</strong></div><div class="sim-metric"><span>위장 건강</span><strong>▲ 20%</strong></div></div><div class="sim-result"><span>총 절약 금액</span><strong>+1,095만원</strong></div></div><button class="sim-select">이 시나리오 선택</button></div><div class="sim-card blue"><div class="sim-head"><span class="ico">${aiIcon('money')}</span><span><b>매달 50만원 저축 늘리기</b><small>10년 후 예상 변화</small></span></div><div class="sim-body"><div class="sim-metrics"><div class="sim-metric"><span>추가 원금</span><strong>6,000만원</strong></div><div class="sim-metric"><span>예상 수익</span><strong>+1,665만원</strong></div></div><div class="sim-result"><span>예상 자산</span><strong>+7,665만원</strong></div></div><button class="sim-select">이 시나리오 선택</button></div>`}
 
 function aiHistory(){
@@ -12255,7 +12255,7 @@ function aiHistory(){
 function aiSimulationScreen(){
   const cards=[
     {
-      category:'health',icon:'🏋️‍♀️',title:'운동 주 3회 하기',period:'6개월 후 예상 변화',
+      category:'health',icon:'🏋️&zwj;♀️',title:'운동 주 3회 하기',period:'6개월 후 예상 변화',
       metrics:[['체중','▼ 3.2kg'],['체지방률','▼ 3.8%'],['수면의 질','▲ 32%'],['스트레스','▼ 28%'],['의료비 절감','연간 23만원']],
       resultLabel:'삶 만족도',result:'+18%',resultSub:'컨디션과 체력 개선'
     },
@@ -12474,7 +12474,7 @@ function beautyDepartment(d){
   </section>
   <section class="dept-section"><div class="dept-section-head"><strong>다가오는 뷰티 일정</strong><button>전체 보기 〉</button></div>
     <div class="dept-list-card">${[
-      ['🧖‍♀️','피부과 예약','6/12 (목) 14:00','D-2'],['💇‍♀️','헤어 커트','6/17 (화) 16:00','D-7'],['💅','브라질리언 왁싱','6/22 (일)','D-12']
+      ['🧖&zwj;♀️','피부과 예약','6/12 (목) 14:00','D-2'],['💇&zwj;♀️','헤어 커트','6/17 (화) 16:00','D-7'],['💅','브라질리언 왁싱','6/22 (일)','D-12']
     ].map(x=>`<div class="dept-list-row"><span class="dept-list-icon">${x[0]}</span><span class="dept-list-copy"><b>${x[1]}</b><small>${x[2]}</small></span><span class="dept-list-meta"><b>${x[3]}</b></span></div>`).join('')}</div>
   </section>
   <button class="simulation-select" style="--sim-accent:#e86891;margin-top:14px">＋ Beauty 일정 추가</button>`;
@@ -12491,7 +12491,7 @@ function relationshipDepartment(d){
   </section>
   <section class="dept-section"><div class="dept-section-head"><strong>연락 주기 설정</strong><span>AI 알림 사용 중</span></div>
     <div class="dept-list-card">${[
-      ['👨‍👩‍👧','가족','1주에 한 번','다음 연락 D-3'],['👭','친한 친구','한 달에 한 번','다음 연락 D-8'],
+      ['👨&zwj;👩&zwj;👧','가족','1주에 한 번','다음 연락 D-3'],['👭','친한 친구','한 달에 한 번','다음 연락 D-8'],
       ['🧑🏻','지인','분기별 한 번','다음 연락 D-45'],['🤝','업무 인맥','필요 시','주요 일정 기준']
     ].map(x=>`<div class="dept-list-row"><span class="dept-list-icon">${x[0]}</span><span class="dept-list-copy"><b>${x[1]}</b><small>${x[2]}</small></span><span class="dept-list-meta"><b>${x[3]}</b></span></div>`).join('')}</div>
   </section>`;
@@ -12606,7 +12606,7 @@ function achievementJournalCount(id){
 
 const achievementData=[
   /* 건강 */
-  {id:'health-check-fairy',title:'건강검진 요정',category:'건강',year:2026,month:3,date:'2026.03.12',icon:'🧚‍♀️',stars:3,new:false,unlocked:true,soft:'#eaf8ef',desc:'매년 한 번 건강검진을 꾸준히 챙겼어요.',detail:'바쁜 일정 속에서도 매년 건강검진을 놓치지 않고 몸 상태를 점검하는 습관을 만들었습니다.',ai:'건강은 문제가 생긴 뒤 관리하는 것보다 정기적으로 확인하는 습관이 더 중요해요. 다음 검진 일정도 미리 캘린더에 등록해두세요.'},
+  {id:'health-check-fairy',title:'건강검진 요정',category:'건강',year:2026,month:3,date:'2026.03.12',icon:'🧚&zwj;♀️',stars:3,new:false,unlocked:true,soft:'#eaf8ef',desc:'매년 한 번 건강검진을 꾸준히 챙겼어요.',detail:'바쁜 일정 속에서도 매년 건강검진을 놓치지 않고 몸 상태를 점검하는 습관을 만들었습니다.',ai:'건강은 문제가 생긴 뒤 관리하는 것보다 정기적으로 확인하는 습관이 더 중요해요. 다음 검진 일정도 미리 캘린더에 등록해두세요.'},
 
   /* 재테크 */
   {id:'stock-profit-10',title:'첫 주식 수익 10%',category:'재테크',year:2026,month:7,date:'',icon:'📈',stars:3,new:false,unlocked:true,soft:'#fff4df',desc:'첫 주식 수익률 10%를 기록했어요.',detail:'투자 원칙을 세우고 첫 두 자릿수 수익을 기록했습니다.',ai:'첫 수익보다 중요한 것은 같은 기준을 반복하는 일이에요. 매수·매도 이유를 기록해 다음 투자 판단에 활용해보세요.'},
@@ -12629,7 +12629,7 @@ const achievementData=[
 
   /* 부업 */
   {id:'kmong-3m',title:'크몽 월수익 300만 원',category:'부업',year:2027,month:8,date:'',icon:'🧾',stars:5,new:false,unlocked:true,soft:'#e8f7f4',desc:'전문성을 안정적인 부업 수익으로 만들었어요.',detail:'크몽에서 서비스 구조를 만들고 월 수익 300만 원을 달성했습니다.',ai:'일회성 판매를 반복 가능한 서비스로 바꾼 것이 핵심이에요.'},
-  {id:'kimstudy-2m',title:'김과외 월수익 200만 원',category:'부업',year:2027,month:6,date:'',icon:'👩‍🏫',stars:4,new:false,unlocked:true,soft:'#e8f7f4',desc:'교육 경험을 꾸준한 수익으로 연결했어요.',detail:'전문 지식과 멘토링 경험을 활용해 김과외 월수익 200만 원을 달성했습니다.',ai:'가르치는 경험이 전문성과 수익을 동시에 높였어요.'},
+  {id:'kimstudy-2m',title:'김과외 월수익 200만 원',category:'부업',year:2027,month:6,date:'',icon:'👩&zwj;🏫',stars:4,new:false,unlocked:true,soft:'#e8f7f4',desc:'교육 경험을 꾸준한 수익으로 연결했어요.',detail:'전문 지식과 멘토링 경험을 활용해 김과외 월수익 200만 원을 달성했습니다.',ai:'가르치는 경험이 전문성과 수익을 동시에 높였어요.'},
   {id:'keyring-sidejob',title:'키링 판매',category:'부업',year:2026,month:7,date:'',icon:'🧸',stars:2,new:false,unlocked:true,soft:'#e8f7f4',desc:'작은 상품을 직접 기획하고 판매해봤어요.',detail:'키링 상품을 선정하고 판매 방식과 가격, 홍보 채널을 직접 설계했습니다.',ai:'작게라도 직접 판매해본 경험은 고객 반응과 시장 감각을 빠르게 키워줍니다.'},
   {id:'blog-sponsor',title:'블로그 협찬',category:'부업',year:2027,month:2,date:'',icon:'✍️',stars:3,new:false,unlocked:true,soft:'#e8f7f4',desc:'콘텐츠가 첫 협찬으로 연결됐어요.',detail:'꾸준히 작성한 블로그 콘텐츠를 통해 첫 협찬 제안을 받았습니다.',ai:'콘텐츠의 양보다 특정 주제에서 신뢰를 쌓은 과정이 더 중요합니다.'},
   {id:'youtube-ad-revenue',title:'유튜브 광고수익',category:'부업',year:2028,month:4,date:'',icon:'▶️',stars:4,new:false,unlocked:true,soft:'#e8f7f4',desc:'영상 콘텐츠가 실제 광고 수익을 만들었어요.',detail:'채널 운영을 이어가며 광고 수익화 기준을 달성했습니다.',ai:'한 번의 바이럴보다 반복 가능한 콘텐츠 포맷을 만든 것이 더 큰 성과예요.'},
@@ -13333,7 +13333,7 @@ function home(){return `<section class="home-screen">${status()}<div class="home
 <div class="section-head"><h2>오늘의 추천 액션</h2></div>
 <div class="action-grid">
 <button class="action-card" data-action="home-action" data-value="물 2L 마시기"><span class="action-icon">💧</span><span>물 2L 마시기</span></button>
-<button class="action-card" data-action="home-action" data-value="퇴근 후 러닝 30분"><span class="action-icon">🏃‍♀️</span><span>퇴근 후<br>러닝 30분</span></button>
+<button class="action-card" data-action="home-action" data-value="퇴근 후 러닝 30분"><span class="action-icon">🏃&zwj;♀️</span><span>퇴근 후<br>러닝 30분</span></button>
 <button class="action-card" data-action="home-action" data-value="엄마께 전화하기"><span class="action-icon">📞</span><span>엄마께<br>전화하기</span></button>
 <button class="action-card" data-action="home-action" data-value="오늘의 경제 뉴스 보기"><span class="action-icon">📈</span><span>오늘의 경제<br>뉴스 보기</span></button>
 </div></div>
@@ -13722,5 +13722,86 @@ document.addEventListener('keydown',e=>{
 });
 
 </script>
-</body>
-</html>
+
+
+
+<div id="netlify-private-banner" style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2147483647;
+    display: flex;
+    align-items: start;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #0c2a2a;
+    background-clip: padding-box;
+    border-bottom: 1px solid rgba(1, 72, 71, 0.75);
+    color: #95c9c6;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  ">
+  <span style="
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: #014847;
+      border-radius: 4px;
+    "><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M4.09093 6.3711L4.1371 4.38759C4.1371 3.68304 4.48998 2.93326 4.97267 2.43516C5.45536 1.93707 6.27385 1.62813 6.95634 1.62842L7.09817 1.625C8.51696 1.62679 9.81311 2.632 9.8324 4.34718L9.85133 6.3612C10.0406 6.39276 10.2296 6.42748 10.4182 6.46536L10.4695 6.47537C10.7413 6.53042 10.9379 6.78306 10.9375 7.07699V11.2583C10.9378 11.5526 10.7407 11.8054 10.4684 11.8599L10.1187 11.93C9.09069 12.1364 8.04675 12.2403 7.00052 12.2403C5.95395 12.2404 4.90966 12.1365 3.88131 11.93L3.53159 11.8599C3.25931 11.8054 3.06223 11.5526 3.0625 11.2583V7.07699C3.06223 6.78271 3.25931 6.52995 3.53159 6.47537L3.58289 6.46536C3.75192 6.4314 3.92128 6.39998 4.09093 6.3711ZM5.53422 6.18723C6.54839 6.10106 7.56764 6.10443 8.58142 6.19736L8.54944 4.40584C8.5518 3.71413 7.89166 2.91809 7.08354 2.89256H6.98826C6.29341 2.88825 5.59664 3.58926 5.52237 4.40584L5.53422 6.18723Z" fill="#8EFBF7"></path></svg></span>
+  <span><span style="color: #defffe; font-weight: 500">This project is private.</span>
+    Only project members can view this site and its deploy previews.
+    <a href="https://app.netlify.com/projects/9a5c0ee8-79a3-4822-a8b9-cbbf09b482eb" target="_blank" rel="noopener noreferrer" style="
+        color: #defffe;
+        text-decoration: underline;
+        text-decoration-color: #02807d;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 2px;
+        font-weight: 500;
+      ">Go live or manage access</a>
+    in Netlify.</span>
+  <button id="netlify-private-banner-dismiss" type="button" aria-label="Dismiss" style="
+      margin-left: auto;
+      flex-shrink: 0;
+      background: none;
+      border: 0;
+      padding: 0 4px;
+      color: #95c9c6;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    ">
+    ×
+  </button>
+</div>
+<script>
+  (function () {
+    var k = "netlify-private-banner-dismissed:9a5c0ee8-79a3-4822-a8b9-cbbf09b482eb";
+    var b = document.getElementById("netlify-private-banner");
+    if (!b) {
+      return;
+    }
+    try {
+      if (localStorage.getItem(k)) {
+        b.remove();
+        return;
+      }
+    } catch (e) {}
+    var d = document.getElementById("netlify-private-banner-dismiss");
+    if (d) {
+      d.addEventListener("click", function () {
+        try {
+          localStorage.setItem(k, "1");
+        } catch (e) {}
+        b.remove();
+      });
+    }
+  })();
+</script>
+</body></html>
