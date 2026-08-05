@@ -10888,6 +10888,490 @@ body{
   }
 }
 
+
+/* ===================================================================
+   V68.1 — SAFE 100% VIEWPORT FIX
+   화면 자체가 사라질 수 있는 transform/absolute 축소 방식을 제거하고,
+   앱 프레임 높이를 현재 브라우저 높이에 직접 맞춥니다.
+   =================================================================== */
+
+:root{
+  --screen-h:min(844px, calc(100vh - 32px));
+}
+
+html{
+  width:100%;
+  min-height:100%;
+}
+
+body{
+  width:100%;
+  min-height:100vh !important;
+  margin:0 !important;
+  padding:16px !important;
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  overflow:auto !important;
+}
+
+#app{
+  position:relative !important;
+  left:auto !important;
+  top:auto !important;
+  transform:none !important;
+  transform-origin:center !important;
+
+  width:min(430px, calc(100vw - 32px)) !important;
+  height:var(--screen-h) !important;
+  min-width:0 !important;
+  min-height:620px !important;
+  max-width:430px !important;
+  max-height:844px !important;
+
+  margin:0 auto !important;
+  flex:0 0 auto !important;
+  overflow:hidden !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+
+/* 모든 주요 화면은 앱 프레임 높이를 그대로 사용 */
+.screen,
+.home-screen,
+.calendar-screen,
+.review-screen,
+.dept-screen,
+.ai-screen,
+.my-screen{
+  width:100% !important;
+  height:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  max-height:100% !important;
+}
+
+/* 화면 자체가 아닌 콘텐츠 영역만 스크롤 */
+.home-scroll,
+.calendar-scroll,
+.review-scroll,
+.department-scroll,
+.ai-scroll,
+.my-scroll{
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  overflow-x:hidden !important;
+  overscroll-behavior:contain !important;
+}
+
+/* 카드 폭 밀림 방지 */
+#app *,
+#app *::before,
+#app *::after{
+  box-sizing:border-box;
+}
+
+#app :where(
+  div,section,article,header,footer,main,nav,
+  button,label,span,p,b,strong,small
+){
+  min-width:0;
+}
+
+.summary-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+}
+
+.action-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+}
+
+.department-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+}
+
+.profile-metrics{
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+}
+
+.achievement-summary,
+.achievement-year-stats{
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+}
+
+.achievement-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+}
+
+.week-overview-grid{
+  grid-template-columns:repeat(7,minmax(0,1fr)) !important;
+}
+
+.bottom-nav{
+  width:100% !important;
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+}
+
+#app :where(
+  h1,h2,h3,p,b,strong,small,span,
+  .summary-caption,.ai-main,.ai-sub,
+  .achievement-card-title,.achievement-timeline-card
+){
+  overflow-wrap:break-word;
+  word-break:keep-all;
+}
+
+#app img,
+#app svg{
+  max-width:100%;
+}
+
+/* 노트북처럼 높이가 낮은 100% 화면에서 콘텐츠 밀도 보정 */
+@media(max-height:760px) and (min-width:471px){
+  :root{
+    --screen-h:calc(100vh - 20px);
+  }
+
+  body{
+    padding:10px !important;
+  }
+
+  #app{
+    min-height:560px !important;
+  }
+}
+
+/* 실제 모바일 */
+@media(max-width:470px){
+  :root{
+    --screen-h:100dvh;
+  }
+
+  html,
+  body{
+    height:100%;
+    overflow:hidden !important;
+  }
+
+  body{
+    padding:0 !important;
+  }
+
+  #app{
+    width:100% !important;
+    height:100dvh !important;
+    min-height:0 !important;
+    max-width:none !important;
+    max-height:none !important;
+    border-radius:0 !important;
+  }
+}
+
+
+/* ===================================================================
+   V69 — BROWSER 100% OPTIMIZED
+   브라우저 배율 100%에서 기존 80% 보기와 동일한 비율로 표시합니다.
+   카드·폰트·아이콘·간격을 개별 축소하지 않고 앱 전체를 동일 비율로
+   렌더링하여 화면별 UI가 깨지는 문제를 방지합니다.
+   =================================================================== */
+
+:root{
+  --screen-h:844px !important;
+  --desktop-app-zoom:.8;
+}
+
+html,
+body{
+  width:100% !important;
+  height:100% !important;
+  min-height:100% !important;
+  overflow:hidden !important;
+}
+
+body{
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  justify-content:center !important;
+  align-items:center !important;
+  background:
+    radial-gradient(circle at 18% 8%,rgba(128,108,255,.14),transparent 28%),
+    radial-gradient(circle at 82% 18%,rgba(255,171,201,.12),transparent 25%),
+    linear-gradient(180deg,#fbfbff 0%,#f2f4ff 100%) !important;
+}
+
+/* 100% 브라우저에서 기존 80% 화면 크기로 보이도록 앱 전체를 축소 */
+#app{
+  position:relative !important;
+  left:auto !important;
+  top:auto !important;
+  width:430px !important;
+  height:844px !important;
+  min-width:430px !important;
+  min-height:844px !important;
+  max-width:430px !important;
+  max-height:844px !important;
+  margin:0 !important;
+  transform:none !important;
+  transform-origin:center center !important;
+  zoom:var(--desktop-app-zoom);
+  overflow:hidden !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  flex:0 0 auto !important;
+}
+
+/* 모든 화면은 원래 430×844 디자인 좌표계를 그대로 사용 */
+.screen,
+.home-screen,
+.calendar-screen,
+.review-screen,
+.dept-screen,
+.ai-screen,
+.my-screen{
+  width:100% !important;
+  height:844px !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  max-height:844px !important;
+}
+
+/* 카드 폭이 내부 텍스트 때문에 늘어나지 않도록 전역 안정화 */
+#app *,
+#app *::before,
+#app *::after{
+  box-sizing:border-box;
+}
+
+#app :where(
+  div,section,article,header,footer,main,nav,
+  button,label,span,p,b,strong,small,
+  ul,li,form
+){
+  min-width:0;
+}
+
+#app :where(
+  .summary-grid,
+  .action-grid,
+  .score-grid,
+  .achievement-grid,
+  .department-grid,
+  .week-overview-grid,
+  .calendar-legend,
+  .achievement-summary,
+  .achievement-controls,
+  .achievement-year-stats,
+  .profile-metrics
+) > *{
+  min-width:0 !important;
+  max-width:100% !important;
+}
+
+#app :where(
+  h1,h2,h3,h4,p,b,strong,small,span,
+  .summary-caption,.ai-main,.ai-sub,
+  .achievement-card-title,.achievement-timeline-card,
+  .profile-metric,.contact,.menu-row,
+  .review-card,.feedback-card
+){
+  overflow-wrap:break-word;
+  word-break:keep-all;
+}
+
+/* 주요 그리드 열 고정 */
+.summary-grid,
+.action-grid,
+.score-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+}
+
+.department-grid,
+.profile-metrics{
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+}
+
+.achievement-summary,
+.achievement-year-stats,
+.achievement-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+}
+
+.week-overview-grid{
+  grid-template-columns:repeat(7,minmax(0,1fr)) !important;
+}
+
+.bottom-nav{
+  width:100% !important;
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+}
+
+/* 브라우저 창이 더 낮거나 좁으면 80%보다 조금 더 줄여 항상 전체 노출 */
+@media(max-height:705px) and (min-width:471px){
+  :root{--desktop-app-zoom:.76}
+}
+
+@media(max-height:670px) and (min-width:471px){
+  :root{--desktop-app-zoom:.72}
+}
+
+@media(max-width:390px) and (min-width:471px){
+  :root{--desktop-app-zoom:.72}
+}
+
+/* 실제 모바일에서는 앱 전체 화면을 사용하고 zoom을 해제 */
+@media(max-width:470px){
+  html,
+  body{
+    height:100% !important;
+    overflow:hidden !important;
+  }
+
+  body{
+    display:block !important;
+  }
+
+  #app{
+    width:100% !important;
+    height:100dvh !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    max-width:none !important;
+    max-height:none !important;
+    border-radius:0 !important;
+    zoom:1 !important;
+  }
+
+  .screen,
+  .home-screen,
+  .calendar-screen,
+  .review-screen,
+  .dept-screen,
+  .ai-screen,
+  .my-screen{
+    height:100dvh !important;
+    max-height:100dvh !important;
+  }
+}
+
+
+/* ===================================================================
+   V69.1 — ONBOARDING STEP 6 CARD / TYPOGRAPHY FIX
+   6/10 기능 선택 화면을 다른 온보딩 페이지와 동일한 카드형 UI로 통일
+   =================================================================== */
+
+.modules-screen .content > h1{
+  margin:20px 0 8px !important;
+  font-size:25px !important;
+  line-height:1.34 !important;
+  letter-spacing:-.5px !important;
+  font-weight:900 !important;
+}
+
+.modules-screen .desc{
+  margin:0 0 18px !important;
+  color:var(--sub) !important;
+  font-size:14px !important;
+  line-height:1.6 !important;
+  font-weight:500 !important;
+}
+
+.modules-screen .module-list{
+  display:grid !important;
+  gap:10px !important;
+  margin-top:2px !important;
+}
+
+.modules-screen .module-row{
+  min-height:58px !important;
+  height:58px !important;
+  padding:0 14px !important;
+  border:1.5px solid var(--line) !important;
+  border-radius:16px !important;
+  background:#fff !important;
+  box-shadow:0 6px 16px rgba(62,54,103,.045) !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  overflow:hidden !important;
+}
+
+.modules-screen .module-row > span:first-child{
+  width:34px !important;
+  height:34px !important;
+  flex:0 0 34px !important;
+  border-radius:11px !important;
+  background:var(--soft) !important;
+  display:grid !important;
+  place-items:center !important;
+  font-size:18px !important;
+}
+
+.modules-screen .module-row b{
+  flex:1 !important;
+  min-width:0 !important;
+  color:#25293a !important;
+  font-size:14px !important;
+  line-height:1.3 !important;
+  font-weight:800 !important;
+  letter-spacing:-.2px !important;
+}
+
+.modules-screen .toggle{
+  flex:0 0 46px !important;
+  width:46px !important;
+  height:27px !important;
+}
+
+.modules-screen .toggle::after{
+  width:21px !important;
+  height:21px !important;
+}
+
+.modules-screen .toggle.on::after{
+  left:22px !important;
+}
+
+.modules-screen .footer-actions{
+  padding-top:14px !important;
+}
+
+@media(max-height:760px){
+  .modules-screen .content > h1{
+    margin-top:14px !important;
+    font-size:22px !important;
+  }
+
+  .modules-screen .desc{
+    margin-bottom:13px !important;
+    font-size:13px !important;
+  }
+
+  .modules-screen .module-list{
+    gap:7px !important;
+  }
+
+  .modules-screen .module-row{
+    min-height:51px !important;
+    height:51px !important;
+    padding:0 12px !important;
+  }
+
+  .modules-screen .module-row > span:first-child{
+    width:30px !important;
+    height:30px !important;
+    flex-basis:30px !important;
+    font-size:16px !important;
+  }
+
+  .modules-screen .module-row b{
+    font-size:13px !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -11048,7 +11532,7 @@ function gender(){const items=[['👩🏻','여성','생리 주기와 건강 변
 function relationship(){const items=[['👤','솔로','소개팅, 새로운 만남과 나만의 시간을 관리해요','r1'],['❤️','연애 중','기념일, 데이트와 서로의 일정을 챙겨요','r2'],['💍','기혼','결혼 생활, 가족 일정과 중요한 날을 관리해요','r3']];return `<section class="screen">${top(3)}<div class="content"><h1>현재 연애 상태는<br>어떻게 되시나요?</h1><p class="desc">선택한 상태에 맞춰 필요한 기능만 깔끔하게 추천해드려요.</p><div class="relationship-list">${items.map(x=>`<button class="relationship-card ${state.relationship===x[1]?'selected':''}" data-action="relationship" data-value="${x[1]}"><span class="relationship-art ${x[3]}">${x[0]}</span><span class="relationship-copy"><b>${x[1]}</b><small>${x[2]}</small></span><span class="radio"></span></button>`).join('')}</div><div class="spacer"></div></div>${footer()}</section>`}
 function interests(){const items=[['🏋️','건강'],['💼','재무/투자'],['💄','뷰티/외모'],['🧳','커리어/업무'],['✈️','여행/경험'],['👥','인간관계'],['💞','연애/결혼'],['📚','자기계발']];return `<section class="screen">${top(4)}<div class="content"><h1>관심 있는 분야는<br>무엇인가요?</h1><p class="desc">복수 선택할 수 있어요.</p><div class="chips">${items.map(x=>`<button class="chip ${state.interests.includes(x[1])?'selected':''}" data-action="interest" data-value="${x[1]}"><span class="chip-check">✓</span><span class="chip-icon">${x[0]}</span><span class="chip-label">${x[1]}</span></button>`).join('')}</div><div class="spacer"></div></div>${footer()}</section>`}
 function goals(){const items=[['🏋️','건강한 몸 만들기'],['💰','목돈 모으기 / 재테크'],['✈️','여행 많이 다니기'],['💼','이직 / 커리어 성장'],['❤️','연애 / 결혼'],['💵','부업으로 수익 만들기'],['📖','자기계발 / 지식 쌓기'],['😊','행복한 일상 만들기']];return `<section class="screen goals-screen">${top(5)}<div class="content"><h1>하은님의 주요 목표는<br>무엇인가요?</h1><p class="desc">최대 3개까지 선택할 수 있어요.</p><div class="goal-list">${items.map(x=>`<button class="goal ${state.goals.includes(x[1])?'selected':''}" data-action="goal" data-value="${esc(x[1])}"><span>${x[0]}</span><span>${x[1]}</span><span class="goal-box">${state.goals.includes(x[1])?'✓':''}</span></button>`).join('')}</div><div class="spacer"></div></div>${footer()}</section>`}
-function modules(){const icons={'일정 관리':'📅','재무 관리':'💰','건강 관리':'💪','뷰티 관리':'💄','경험 & 지식 관리':'✈️','커리어 & 부업 관리':'💼','인간관계 관리':'👥','연애 & 결혼 관리':'💞'};return `<section class="screen">${top(6)}<div class="content"><h1>사용할 기능을<br>선택해주세요.</h1><p class="desc">모든 기능은 기본 미선택 상태이며 나중에 변경할 수 있어요.</p><div class="module-list">${Object.keys(state.modules).map(k=>`<div class="module-row"><span>${icons[k]}</span><b>${k}</b><button class="toggle ${state.modules[k]?'on':''}" data-action="module" data-value="${esc(k)}" aria-label="${esc(k)} 선택"></button></div>`).join('')}</div><div class="spacer"></div></div>${footer()}</section>`}
+function modules(){const icons={'일정 관리':'📅','재무 관리':'💰','건강 관리':'💪','뷰티 관리':'💄','경험 & 지식 관리':'✈️','커리어 & 부업 관리':'💼','인간관계 관리':'👥','연애 & 결혼 관리':'💞'};return `<section class="screen modules-screen">${top(6)}<div class="content"><h1>사용할 기능을<br>선택해주세요.</h1><p class="desc">모든 기능은 기본 미선택 상태이며 나중에 변경할 수 있어요.</p><div class="module-list">${Object.keys(state.modules).map(k=>`<div class="module-row"><span>${icons[k]}</span><b>${k}</b><button class="toggle ${state.modules[k]?'on':''}" data-action="module" data-value="${esc(k)}" aria-label="${esc(k)} 선택"></button></div>`).join('')}</div><div class="spacer"></div></div>${footer()}</section>`}
 function contacts(){const items=[['👩🏻','가족'],['🧑🏻','가까운 친구'],['👤','지인'],['💼','업무 인맥']];const opts=['1주','한달','분기','필요 시'];return `<section class="screen">${top(7)}<div class="content"><h1>연락 주기 알림을<br>설정할까요?</h1><p class="desc">각 관계마다 원하는 연락 주기를 직접 선택할 수 있어요.</p><div class="contact-list">${items.map(x=>`<div class="contact"><div class="avatar">${x[0]}</div><b>${x[1]}</b><div class="cycle-buttons">${opts.map(o=>`<button class="cycle-btn ${state.contacts[x[1]]===o?'active':''}" data-action="contact" data-person="${x[1]}" data-value="${o}">${o}</button>`).join('')}</div></div>`).join('')}</div><div class="spacer"></div></div>${footer()}</section>`}
 function period(){const items=[['🌸','사용할게요','생리 주기·PMS·컨디션 변화를 함께 분석해요.'],['🗓️','사용하지 않을게요','해당 기능은 숨기고 다른 건강 데이터만 활용해요.']];return `<section class="screen">${top(8)}<div class="content"><h1>생리 주기 관리를<br>사용하시겠어요?</h1><p class="desc">선택에 따라 건강부와 AI 분석 구성이 달라져요.</p><div class="period-list">${items.map(x=>`<button class="period-card ${state.period===x[1]?'selected':''}" data-action="period" data-value="${x[1]}"><span class="check-dot">✓</span><span class="period-art">${x[0]}</span><span class="period-copy"><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div><div class="spacer"></div></div>${footer()}</section>`}
 function connections(){const items=[['❤️','Apple Health'],['🗓️','Google 캘린더'],['💬','카카오톡'],['💳','은행/카드'],['🏃','운동 앱 연동'],['💄','강남언니 연동'],['📝','Notion 연동']];return `<section class="screen">${top(9)}<div class="content"><h1>AI 분석을 위해<br>데이터를 연결할까요?</h1><p class="desc">연결할수록 더 정확한 분석과 추천을 받을 수 있어요.</p><div class="connect-list">${items.map(x=>`<div class="connect"><span class="service-icon">${x[0]}</span><b>${x[1]}</b><button class="connect-btn ${state.connected[x[1]]?'done':''}" data-action="connect" data-value="${x[1]}">${state.connected[x[1]]?'연결됨':'연결'}</button></div>`).join('')}</div><div class="spacer"></div></div>${footer()}</section>`}
