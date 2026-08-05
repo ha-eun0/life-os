@@ -11372,6 +11372,92 @@ body{
   }
 }
 
+
+/* ===================================================================
+   V70 FINAL — FIRST SCREEN '둘러보기' BUTTON
+   첫 페이지에서만 노출되며, 설문 전체를 건너뛰고 홈으로 이동합니다.
+   =================================================================== */
+
+.hero{
+  position:relative !important;
+}
+
+.hero .prototype-skip{
+  position:absolute !important;
+  top:54px !important;
+  right:18px !important;
+  z-index:30 !important;
+
+  width:auto !important;
+  min-width:62px !important;
+  height:30px !important;
+  padding:0 12px !important;
+
+  border:1px solid rgba(108,86,243,.16) !important;
+  border-radius:999px !important;
+  background:rgba(255,255,255,.82) !important;
+  color:#696e86 !important;
+
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+
+  font-size:11px !important;
+  line-height:1 !important;
+  font-weight:800 !important;
+  letter-spacing:-.15px !important;
+
+  opacity:1 !important;
+  box-shadow:0 5px 14px rgba(60,52,105,.07) !important;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+
+  cursor:pointer !important;
+  transition:
+    transform .18s ease,
+    color .18s ease,
+    border-color .18s ease,
+    background .18s ease,
+    box-shadow .18s ease !important;
+}
+
+.hero .prototype-skip:hover,
+.hero .prototype-skip:focus-visible{
+  color:var(--primary) !important;
+  border-color:rgba(108,86,243,.32) !important;
+  background:#fff !important;
+  box-shadow:0 7px 17px rgba(72,59,141,.11) !important;
+  outline:none !important;
+  transform:translateY(-1px) !important;
+}
+
+.hero .prototype-skip:active{
+  transform:scale(.96) !important;
+}
+
+.screen.onboarding-exit{
+  pointer-events:none;
+  animation:onboardingExit .16s ease forwards !important;
+}
+
+@keyframes onboardingExit{
+  from{
+    opacity:1;
+    transform:none;
+  }
+  to{
+    opacity:0;
+    transform:translateY(-4px) scale(.995);
+  }
+}
+
+@media(max-width:470px){
+  .hero .prototype-skip{
+    top:calc(54px + env(safe-area-inset-top)) !important;
+    right:16px !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -11526,7 +11612,7 @@ function next(){if(state.step<screens.length-1){state.step++;render()}}
 function prev(){if(state.step>0){state.step--;render()}}
 function toast(msg){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1700)}
 function toggleArray(key,val,max){const arr=state[key];if(arr.includes(val))state[key]=arr.filter(x=>x!==val);else if(!max||arr.length<max)state[key]=[...arr,val];else toast(`최대 ${max}개까지 선택할 수 있어요.`);render()}
-function hero(){return `<section class="screen hero">${status()}<button class="prototype-skip" data-action="skip-all" aria-label="온보딩 전체 건너뛰기" title="온보딩 전체 건너뛰기">◇</button><div class="content"><div class="brand">Life OS ✦</div><div class="brand-sub">내 인생을 하나의 회사처럼<br>AI가 함께 운영해요</div><div class="hq"><div class="orbit"></div><div class="spark s1">✦</div><div class="spark s2">✦</div><div class="spark s3">✦</div><div class="orb o1">📅</div><div class="orb o2">❤️</div><div class="orb o3">📊</div><div class="orb o4">💰</div><div class="core">🏢</div></div><div class="banner" style="background:linear-gradient(135deg,#f4f1ff,#edf1ff);width:100%;text-align:left"><div class="banner-copy"><h2>오늘부터, 하은님의 삶을<br>더 똑똑하게 관리해요</h2><p>일정·건강·재무·관계를 하나로 연결합니다.</p></div><div class="banner-art">🤖</div></div><div class="spacer"></div></div><div class="footer-actions"><button class="btn primary" data-action="next">시작하기</button></div></section>`}
+function hero(){return `<section class="screen hero">${status()}<button class="prototype-skip" data-action="skip-all" aria-label="설문을 건너뛰고 메인 화면 둘러보기" title="메인 화면 둘러보기">둘러보기</button><div class="content"><div class="brand">Life OS ✦</div><div class="brand-sub">내 인생을 하나의 회사처럼<br>AI가 함께 운영해요</div><div class="hq"><div class="orbit"></div><div class="spark s1">✦</div><div class="spark s2">✦</div><div class="spark s3">✦</div><div class="orb o1">📅</div><div class="orb o2">❤️</div><div class="orb o3">📊</div><div class="orb o4">💰</div><div class="core">🏢</div></div><div class="banner" style="background:linear-gradient(135deg,#f4f1ff,#edf1ff);width:100%;text-align:left"><div class="banner-copy"><h2>오늘부터, 하은님의 삶을<br>더 똑똑하게 관리해요</h2><p>일정·건강·재무·관계를 하나로 연결합니다.</p></div><div class="banner-art">🤖</div></div><div class="spacer"></div></div><div class="footer-actions"><button class="btn primary" data-action="next">시작하기</button></div></section>`}
 function intro(){const items=[['🧭','오늘의 나를 한눈에 파악','AI가 컨디션부터 일정까지 분석해요'],['🔔','중요한 순간을 놓치지 않게','일정, 기념일, 생일을 챙겨드려요'],['✨','더 나은 선택을 위한 추천','데이터를 기반으로 행동을 제안해요'],['🏆','인생의 업적을 기록하고 성장','소중한 순간을 카드처럼 모아봐요']];return `<section class="screen">${top(1)}<div class="content"><h1>Life OS와 함께<br>하은님의 삶을 관리해볼까요?</h1><p class="desc">흩어진 일상 데이터를 하나로 연결해 더 나은 선택을 도와드려요.</p><div class="feature-list">${items.map(x=>`<div class="feature"><div class="feature-icon">${x[0]}</div><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('')}</div><div class="spacer"></div></div>${footer()}</section>`}
 function gender(){const items=[['👩🏻','여성','생리 주기와 건강 변화를 함께 관리해요.'],['👨🏻','남성','운동·건강·생활 패턴에 맞춰 분석해요.']];return `<section class="screen">${top(2)}<div class="content"><h1>하은님은 어떤 성별인가요?</h1><p class="desc">건강과 라이프 관리 기능을 맞춤 제공해요.</p><div class="gender-stack">${items.map(x=>`<button class="gender-card ${state.gender===x[1]?'selected':''}" data-action="gender" data-value="${x[1]}"><span class="check-dot">✓</span><span class="gender-art">${x[0]}</span><span class="gender-copy"><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div><div class="spacer"></div></div>${footer()}</section>`}
 function relationship(){const items=[['👤','솔로','소개팅, 새로운 만남과 나만의 시간을 관리해요','r1'],['❤️','연애 중','기념일, 데이트와 서로의 일정을 챙겨요','r2'],['💍','기혼','결혼 생활, 가족 일정과 중요한 날을 관리해요','r3']];return `<section class="screen">${top(3)}<div class="content"><h1>현재 연애 상태는<br>어떻게 되시나요?</h1><p class="desc">선택한 상태에 맞춰 필요한 기능만 깔끔하게 추천해드려요.</p><div class="relationship-list">${items.map(x=>`<button class="relationship-card ${state.relationship===x[1]?'selected':''}" data-action="relationship" data-value="${x[1]}"><span class="relationship-art ${x[3]}">${x[0]}</span><span class="relationship-copy"><b>${x[1]}</b><small>${x[2]}</small></span><span class="radio"></span></button>`).join('')}</div><div class="spacer"></div></div>${footer()}</section>`}
@@ -13266,7 +13352,17 @@ app.addEventListener('click',e=>{
   const el=e.target.closest('[data-action]');
   if(!el)return;
   const a=el.dataset.action,v=el.dataset.value;
-  if(a==='skip-all'){state.step=screens.length-1;render();}
+  if(a==='skip-all'){
+    const currentScreen=app.querySelector('.screen');
+    if(currentScreen) currentScreen.classList.add('onboarding-exit');
+    window.setTimeout(()=>{
+      state.step=screens.length-1;
+      state.appPage='home';
+      state.reviewView='summary';
+      state.myView='home';
+      render();
+    },160);
+  }
   else if(a==='next') next();
   else if(a==='prev') prev();
   else if(a==='gender'){state.gender=v;render();}
